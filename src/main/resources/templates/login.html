@@ -1,16 +1,39 @@
 <!DOCTYPE html>
-<html xmlns:th="https://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Вход</title>
+    <meta charset="UTF-8">
+    <title>TaskFlow — Вход</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-<h1>Вход в систему</h1>
-<form th:action="@{/login}" method="post">
-    <div><label> Логин: <input type="text" name="username"/> </label></div>
-    <div><label> Пароль: <input type="password" name="password"/> </label></div>
-    <div><input type="submit" value="Войти"/></div>
-</form>
-<div th:if="${param.error}">Неверный логин или пароль</div>
-<div th:if="${param.logout}">Вы вышли из системы</div>
+<body class="bg-light">
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header text-center fw-bold">TaskFlow — Вход</div>
+                <div class="card-body">
+                    <div th:if="${param.error}" class="alert alert-danger">Неверный логин или пароль</div>
+                    <div th:if="${param.logout}" class="alert alert-success">Вы вышли из системы</div>
+
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Логин</label>
+                            <input type="text" name="username" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Пароль</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Войти</button>
+                    </form>
+
+                    <p class="text-center mt-3 mb-0">
+                        <a href="/registration">Регистрация</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
